@@ -35,3 +35,26 @@
         (list 'all               "[" "]")))
 ```
 
+# Links to chat/message in org-mode
+```elisp
+(defun org-telega-follow-link (link)
+  (telega-tme-open-tg (concat "tg:telega:" link)))
+
+(defun org-telega-store-link ()
+  (when-let ((link (telega-tme-internal-link-to
+                    (or (telega-msg-at (point))
+                        (telega-chat-at (point))))))
+    ;; NOTE: strip leading "tg:"
+    (let ((org-link (substring link 3)))
+      (org-link-store-props :type "telega" :link org-link)
+      org-link)))
+
+(defun org-telega-complete-link ()
+  (let ((chat (telega-completing-read-chat "Chat: ")))
+    (concat "telega:" (number-to-string (plist-get chat :id)))))
+
+(org-link-set-parameters "telega"
+                         :follow 'org-telega-follow-link
+                         :store 'org-telega-store-link
+                         :complete 'org-telega-complete-link)
+```
