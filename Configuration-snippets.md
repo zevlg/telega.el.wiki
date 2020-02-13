@@ -1,3 +1,10 @@
+# Fancy footer in chatbuf
+
+```elisp
+(setq telega-symbol-underline-bar
+      (propertize " " 'face 'telega-webpage-strike-through))
+```
+
 # Highlight current line in root buffer
 
 ```elisp
