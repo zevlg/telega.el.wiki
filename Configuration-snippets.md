@@ -1,3 +1,22 @@
+# Viewing asciinema links in vterm
+
+```emacs-lisp
+(defun lg-asciinema-view (url &optional speed)
+  (let ((vterm-shell (concat "asciinema play -s "
+                             (number-to-string (or speed 2))
+                             " " url)))
+    (vterm "asciinema")))
+
+(defun lg-maybe-asciinema-view (origfunc url &optional in-web-browser)
+  "Maybe open link to asciinema.org in vterm."
+  (if (and (not in-web-browser)
+           (string-match "https?://asciinema.org" url))
+      (lg-asciinema-view url)
+    (funcall origfunc url in-web-browser)))
+
+(advice-add 'telega-browse-url :around 'lg-maybe-asciinema-view)
+```
+
 # Fancy footer in chatbuf
 
 ```elisp
